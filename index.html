@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alyce Belém - Agendamentos</title>
+<style>
+body{font-family:Arial;background:#fff0f6;color:#63334b;padding:20px;margin:0}
+main{max-width:450px;margin:auto;background:white;padding:22px;border-radius:22px}
+h1{text-align:center;color:#d63384}
+p{text-align:center}
+label{display:block;margin-top:18px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:8px;border:1px solid #e8b5ce;border-radius:10px;box-sizing:border-box;font-size:16px}
+.horarios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+button{padding:13px;border:1px solid #d63384;border-radius:10px;background:white;color:#d63384;font-weight:bold}
+button.selecionado{background:#d63384;color:white}
+.enviar{width:100%;margin-top:22px;background:#d63384;color:white;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>👑 Alyce Belém</h1>
+<p>Agende seus cílios! 💗</p>
+<p><b>Tufinho: R$ 20,00</b><br>
+<b>Efeito Gatinho: R$ 30,00</b></p>
+
+<label>Seu nome</label>
+<input id="nome" placeholder="Digite seu nome">
+
+<label>Procedimento</label>
+<select id="servico">
+<option>Tufinho - R$ 20,00</option>
+<option>Efeito Gatinho - R$ 30,00</option>
+</select>
+
+<label>Escolha o dia</label>
+<select id="dia" onchange="mostrarHorarios()">
+<option value="">Selecione</option>
+<option>Terça-feira</option>
+<option>Quarta-feira</option>
+<option>Quinta-feira</option>
+<option>Sexta-feira</option>
+<option>Sábado</option>
+</select>
+
+<label>Escolha o horário</label>
+<div class="horarios" id="horarios">
+Selecione primeiro o dia.
+</div>
+
+<p>Seu pedido ficará aguardando a confirmação da Alyce. 💕</p>
+<button class="enviar" onclick="enviar()">Solicitar agendamento pelo WhatsApp</button>
+</main>
+
+<script>
+let horario="";
+function mostrarHorarios(){
+horario="";
+let dia=document.getElementById("dia").value;
+let manha=["08:00","08:45","09:30","10:15","11:00"];
+let noite=["18:30","19:15","20:00","20:45"];
+let lista=dia==="Sexta-feira"?manha:manha.concat(noite);
+let area=document.getElementById("horarios");
+area.innerHTML="";
+lista.forEach(h=>{
+let b=document.createElement("button");
+b.textContent=h;
+b.onclick=()=>{
+horario=h;
+document.querySelectorAll(".horarios button").forEach(x=>x.classList.remove("selecionado"));
+b.classList.add("selecionado");
+};
+area.appendChild(b);
+});
+}
+function enviar(){
+let nome=document.getElementById("nome").value.trim();
+let servico=document.getElementById("servico").value;
+let dia=document.getElementById("dia").value;
+if(!nome||!dia||!horario){
+alert("Preencha seu nome, dia e horário!");
+return;
+}
+let msg=`Olá, Alyce! Quero solicitar um agendamento.%0A Nome: ${encodeURIComponent(nome)}%0A Procedimento: ${encodeURIComponent(servico)}%0A Dia: ${encodeURIComponent(dia)}%0A Horário: ${encodeURIComponent(horario)}%0A Aguardo sua confirmação!`;
+window.location.href="https://wa.me/5591986161793?text="+msg;
+}
+</script>
+</body>
+</html>
